@@ -2,6 +2,7 @@ import argparse
 import functools
 from imgprocalgs.algorithms.utilities import Image, create_empty_image, ImageData, get_greyscale
 from imgprocalgs.visualisation.server import App
+from imgprocalgs.base.common_base import ImageAlgorithmBase
 
 
 def make_sepia(image_path: str, dest_path: str, factor: int):
@@ -28,6 +29,22 @@ make_sepia_30 = functools.partial(make_sepia, 'tests/data/desert.jpg', 'data/des
 make_sepia_40 = functools.partial(make_sepia, 'tests/data/desert.jpg', 'data/desert_sepia_40.jpg', factor=40)
 make_sepia_50 = functools.partial(make_sepia, 'tests/data/desert.jpg', 'data/desert_sepia_50.jpg', factor=50)
 make_sepia_60 = functools.partial(make_sepia, 'tests/data/desert.jpg', 'data/desert_sepia_60.jpg', factor=60)
+
+
+"""
+For This Class we use Wrapper funtional Implementation
+"""
+
+class SepiaAlgorithm(ImageAlgorithmBase):
+   
+
+    def __init__(self, src: str, dest: str, factor: int):
+        self.src = src
+        self.dest = dest
+        self.factor = factor
+
+    def process(self):
+        make_sepia(self.src, self.dest, self.factor)
 
 
 def example(app: App):
